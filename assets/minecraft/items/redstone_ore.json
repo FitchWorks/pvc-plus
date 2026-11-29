@@ -1,39 +1,54 @@
 {
   "model": {
-    "type": "minecraft:select",
+    "type": "minecraft:condition",
     "property": "minecraft:component",
-    "component": "minecraft:custom_name",
-    "cases": [
+    "predicate": "minecraft:enchantments",
+    "value": [
       {
-        "when": {
-          "text": "",
-          "extra": [
-            {
-              "text": "Large ",
-              "strikethrough": false,
-              "obfuscated": false,
-              "bold": true,
-              "italic": false,
-              "underlined": false,
-              "color": "red"
-            },
-            {
-              "text": "Protection Block",
-              "bold": false,
-              "italic": false,
-              "color": "yellow"
-            }
-          ]
-        },
-        "model": {
-          "type": "minecraft:model",
-          "model": "pvc-plus:item/protection_redstone_ore"
-        }
+        "enchantments": ["minecraft:lure"],
+        "levels": { "min": 1 }
       }
     ],
-    "fallback": {
+    "on_true": {
       "type": "minecraft:model",
-      "model": "minecraft:block/redstone_ore"
+      "model": "pvc-plus:item/protection_redstone_ore"
+    },
+    "on_false": {
+      "type": "minecraft:select",
+      "property": "minecraft:component",
+      "component": "minecraft:custom_name",
+      "cases": [
+        {
+          "when": {
+            "text": "",
+            "extra": [
+              {
+                "text": "Large ",
+                "strikethrough": false,
+                "obfuscated": false,
+                "bold": true,
+                "italic": false,
+                "underlined": false,
+                "color": "red"
+              },
+              {
+                "text": "Protection Block",
+                "bold": false,
+                "italic": false,
+                "color": "yellow"
+              }
+            ]
+          },
+          "model": {
+            "type": "minecraft:model",
+            "model": "pvc-plus:item/protection_redstone_ore"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "minecraft:block/redstone_ore"
+      }
     }
   }
 }
