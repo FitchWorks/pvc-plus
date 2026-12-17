@@ -29,25 +29,25 @@
           "text": "",
           "extra": [
             {
-            "text": "T2",
-            "strikethrough": false,
-            "obfuscated": false,
-            "bold": true,
-            "italic": false,
-            "underlined": true,
-            "color": "gold"
-        },
-        {
-            "text": " ",
-            "bold": false,
-            "italic": false,
-            "underlined": false
-        },
-        {
-            "text": "Playtime Certificate",
-            "bold": true,
-            "italic": false,
-            "color": "dark_purple"
+              "text": "T2",
+              "strikethrough": false,
+              "obfuscated": false,
+              "bold": true,
+              "italic": false,
+              "underlined": true,
+              "color": "gold"
+            },
+            {
+              "text": " ",
+              "bold": false,
+              "italic": false,
+              "underlined": false
+            },
+            {
+              "text": "Playtime Certificate",
+              "bold": true,
+              "italic": false,
+              "color": "dark_purple"
             }
           ]
         },
@@ -57,6 +57,38 @@
         }
       },
       {
+        "when": {
+          "text": "",
+          "extra": [
+            {
+              "text": "Cielo",
+              "color": "gold",
+              "bold": true,
+              "italic": false,
+              "underlined": true,
+              "strikethrough": false,
+              "obfuscated": false
+            },
+            {
+              "text": " ",
+              "bold": false,
+              "italic": false,
+              "underlined": false
+            },
+            {
+              "text": "Playtime Certificate",
+              "color": "dark_purple",
+              "bold": true,
+              "italic": false
+            }
+          ]
+        },
+        "model": {
+          "type": "minecraft:model",
+          "model": "pvc-plus:item/playtime_cert_cielo"
+        }
+      },
+    {
         "when": {
           "text": "",
           "extra": [
