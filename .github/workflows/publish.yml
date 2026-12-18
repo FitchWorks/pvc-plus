@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       version_override:
-        description: 'Manual Version Override (leave blank for automatic YYYY.MM.DD)'
+        description: 'Manual Version Override (leave blank for automatic YY.MM.DD)'
         required: false
         default: ''
       changelog_text:
@@ -48,7 +48,7 @@ jobs:
           elif [ -n "${{ github.event.release.tag_name }}" ]; then
             VERSION="${{ github.event.release.tag_name }}"
           else
-            TODAY=$(date -u +'%Y.%m.%d')
+            TODAY=$(date -u +'%y.%m.%d')
             EXISTING=$(git tag -l "v${TODAY}*")
             if [ -z "$EXISTING" ]; then
               VERSION="${TODAY}"
@@ -76,7 +76,7 @@ jobs:
       - name: Package Resource Pack Zip
         id: pack
         run: |
-          ZIP_NAME="pvc-plus-${{ steps.versioning.outputs.version }}.zip"
+          ZIP_NAME="pvc-plus.${{ steps.versioning.outputs.version }}.zip"
           zip -r "${ZIP_NAME}" \
             assets \
             overlay_26_2-legacy \
@@ -96,11 +96,13 @@ jobs:
           # CurseForge
           curseforge-id: ${{ secrets.CURSEFORGE_PROJECT_ID || '1685180' }}
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          curseforge-name: "PVC+ ${{ steps.versioning.outputs.version }}"
           curseforge-game-version-filter: releases
 
           # Modrinth
           modrinth-id: ${{ secrets.MODRINTH_PROJECT_ID || 'oKsOeGEg' }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          modrinth-name: "${{ steps.versioning.outputs.version }}"
           modrinth-featured: true
           modrinth-game-version-filter: releases | snapshots
 
@@ -121,3 +123,4 @@ jobs:
           game-versions: ">=1.21.5"
           dependencies: |
             respackopts(optional){modrinth:respackopts}{curseforge:430090}#(ignore:github)
+            quick-pack(recommended){modrinth:pSISfJ4O}{curseforge:1380888}#(ignore:github)
