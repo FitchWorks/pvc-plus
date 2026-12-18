@@ -22,6 +22,11 @@ on:
           - release
           - beta
           - alpha
+      dry_run:
+        description: 'Dry Run (build zip and preview files without publishing)'
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   publish:
@@ -31,12 +36,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0 # Needed to query git tags for CalVer calculation
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.x'
 
@@ -64,7 +69,7 @@ jobs:
 
       - name: Process Descriptions & Changelog
         env:
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          MODRINTH_TOKEN: ${{ !inputs.dry_run && secrets.MODRINTH_TOKEN || '' }}
           MODRINTH_PROJECT_ID: ${{ secrets.MODRINTH_PROJECT_ID || 'oKsOeGEg' }}
           CHANGELOG_INPUT: ${{ inputs.changelog_text || github.event.release.body }}
         run: |
@@ -90,7 +95,19 @@ jobs:
 
           echo "zip_file=${ZIP_NAME}" >> $GITHUB_OUTPUT
 
+      - name: Upload Dry Run Artifacts
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: dry-run-${{ steps.versioning.outputs.version }}
+          path: |
+            ${{ steps.pack.outputs.zip_file }}
+            build/MODRINTH_OVERVIEW.md
+            build/CURSEFORGE_OVERVIEW.md
+            build/CHANGELOG_RESOLVED.md
+
       - name: Publish to Modrinth & CurseForge
+        if: ${{ !inputs.dry_run }}
         uses: Kira-NT/mc-publish@v3
         with:
           # CurseForge
