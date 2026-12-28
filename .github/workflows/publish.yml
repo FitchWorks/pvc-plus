@@ -81,6 +81,9 @@ jobs:
       - name: Package Resource Pack Zip
         id: pack
         run: |
+          cp assets/pvc-plus/lang/en_gb.json assets/pvc-plus/lang/en_au.json
+          cp assets/pvc-plus/lang/en_gb.json assets/pvc-plus/lang/en_ca.json
+          cp assets/pvc-plus/lang/en_gb.json assets/pvc-plus/lang/en_nz.json
           ZIP_NAME="pvc-plus.${{ steps.versioning.outputs.version }}.zip"
           zip -r "${ZIP_NAME}" \
             assets \
@@ -141,3 +144,4 @@ jobs:
           dependencies: |
             respackopts(optional){modrinth:respackopts}{curseforge:430090}#(ignore:github)
             quick-pack(recommended){modrinth:pSISfJ4O}{curseforge:1380888}#(ignore:github)
+            entity-texture-features(optional){modrinth:BVzZfTc1}{curseforge:568563}#(ignore:github)

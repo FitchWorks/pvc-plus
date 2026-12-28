@@ -54,6 +54,10 @@ def sanitize_for_curseforge(text: str) -> str:
     Strips inline CSS attributes (such as style="image-rendering: pixelated;")
     that CurseForge's rich-text sanitizer corrupts or escapes.
     """
+    text = text.replace(
+        "https://modrinth.com/mod/entitytexturefeatures",
+        "https://www.curseforge.com/minecraft/mc-mods/entity-texture-features-fabric",
+    )
     return re.sub(r'\s*style=["\'][^"\']*["\']', '', text, flags=re.IGNORECASE)
 
 def update_modrinth_project_body(project_id: str, token: str, body_content: str) -> bool:

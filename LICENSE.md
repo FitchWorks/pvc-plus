@@ -26,6 +26,8 @@ You are free to:
 
 This pack contains a modification of an item created by **deltomx3**
 
+Angel Wings elytra textures by **0cea** ([Angel Wing Elytra](https://www.planetminecraft.com/texture-pack/angel-wing-elytra/))
+
 ---
 
 ## 📄 Legal Code

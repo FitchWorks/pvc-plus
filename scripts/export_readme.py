@@ -16,6 +16,8 @@ DEFAULT_REPO_BLOB_URL = "https://github.com/FitchWorks/pvc-plus/blob/main"
 
 RESPACKOPTS_MODRINTH_URL = "https://modrinth.com/mod/respackopts"
 RESPACKOPTS_CURSEFORGE_URL = "https://www.curseforge.com/minecraft/mc-mods/respackopts"
+ETF_MODRINTH_URL = "https://modrinth.com/mod/entitytexturefeatures"
+ETF_CURSEFORGE_URL = "https://www.curseforge.com/minecraft/mc-mods/entity-texture-features-fabric"
 
 def resolve_repo_root() -> Path:
     """Finds repository root based on the script location or current directory."""
@@ -90,8 +92,10 @@ def convert_readme(
     # 4. Target host platform link overrides
     if platform.lower() in ("curseforge", "cf"):
         content = content.replace(RESPACKOPTS_MODRINTH_URL, RESPACKOPTS_CURSEFORGE_URL)
+        content = content.replace(ETF_MODRINTH_URL, ETF_CURSEFORGE_URL)
     else:
         content = content.replace(RESPACKOPTS_CURSEFORGE_URL, RESPACKOPTS_MODRINTH_URL)
+        content = content.replace(ETF_CURSEFORGE_URL, ETF_MODRINTH_URL)
 
     return content, count
 

@@ -6,8 +6,10 @@ A custom resource pack for Minecraft 1.21.5+ for players on Peaceful Vanilla Clu
 
 Here's a visual reference of the custom items, categorized by their in-game toggle groups.
 
-### Vote armor & tools
-*Custom textures for vote weapons, tools, armor, and equipment.*
+> **Note:** Custom **worn** elytra textures (like BareBones Wings and Angel Wings) require **[Entity Texture Features (ETF)](https://modrinth.com/mod/entitytexturefeatures)**. Without ETF, the custom inventory icons still appear, but the worn wings render as vanilla elytra.
+
+### Special PVC tools & armor
+*Custom textures for vote weapons, tools, armor, and special equipment.*
 
 | Custom item | Original item | | New custom texture |
 | :--- | :---: | :-: | :---: |
@@ -17,6 +19,7 @@ Here's a visual reference of the custom items, categorized by their in-game togg
 | **Tenacity**<br>_(Netherite Shovel)_ | <img src="https://raw.githubusercontent.com/Owen1212055/mc-assets/main/item-assets/NETHERITE_SHOVEL.png" width="48" height="48" title="Netherite Shovel" alt="Vanilla Netherite Shovel" style="image-rendering: pixelated;"> | ➔ | <img src="assets/pvc-plus/textures/item/vote_silk_shovel.png" width="48" height="48" title="Tenacity" alt="netherite shovel with orange handle and a vote diamond embedded" style="image-rendering: pixelated;"> |
 | **Pila del Pretoriano**<br>_(Netherite Spear)_ | <img src="https://raw.githubusercontent.com/Owen1212055/mc-assets/main/item-assets/NETHERITE_SPEAR.png" width="48" height="48" title="Netherite Spear" alt="Vanilla Netherite Spear" style="image-rendering: pixelated;"> | ➔ | <img src="assets/pvc-plus/textures/item/vote_spear.png" width="48" height="48" title="Pila del Pretoriano" alt="Pila del Pretoriano vote spear" style="image-rendering: pixelated;"> |
 | **BareBones Wings**<br>_(Elytra)_ | <img src="https://raw.githubusercontent.com/Owen1212055/mc-assets/main/item-assets/ELYTRA.png" width="48" height="48" title="Elytra" alt="Vanilla Elytra" style="image-rendering: pixelated;"> | ➔ | <img src="assets/pvc-plus/textures/item/bb_elytra.png" width="48" height="48" title="BareBones Wings" alt="BareBones Wings" style="image-rendering: pixelated;"> |
+| **Angel Wings**<br>_(Elytra)_ | <img src="https://raw.githubusercontent.com/Owen1212055/mc-assets/main/item-assets/ELYTRA.png" width="48" height="48" title="Elytra" alt="Vanilla Elytra" style="image-rendering: pixelated;"> | ➔ | <img src="assets/pvc-plus/textures/item/angel_wings_elytra.png" width="48" height="48" title="Angel Wings" alt="Angel Wings" style="image-rendering: pixelated;"> |
 
 ### Server currency
 *Custom textures for economy certs, server tokens, and utility items.*

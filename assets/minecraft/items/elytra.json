@@ -3,8 +3,72 @@
     "type": "minecraft:condition",
     "property": "minecraft:broken",
     "on_true": {
-      "type": "minecraft:model",
-      "model": "minecraft:item/elytra_broken"
+      "type": "minecraft:condition",
+      "property": "minecraft:component",
+      "predicate": "minecraft:enchantments",
+      "value": [
+        {
+          "enchantments": ["minecraft:mending"],
+          "levels": 9
+        },
+        {
+          "enchantments": ["minecraft:unbreaking"],
+          "levels": 9
+        },
+        {
+          "enchantments": ["minecraft:protection"],
+          "levels": 3
+        },
+        {
+          "enchantments": ["minecraft:fire_protection"],
+          "levels": 3
+        },
+        {
+          "enchantments": ["minecraft:projectile_protection"],
+          "levels": 3
+        }
+      ],
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "pvc-plus:item/angel_wings_elytra_broken"
+      },
+      "on_false": {
+        "type": "minecraft:select",
+        "property": "minecraft:component",
+        "component": "minecraft:custom_name",
+        "cases": [
+          {
+            "when": {
+              "text": "",
+              "extra": [
+                {
+                  "text": "Angel ",
+                  "color": "dark_blue",
+                  "bold": true,
+                  "italic": false,
+                  "underlined": false,
+                  "strikethrough": false,
+                  "obfuscated": false
+                },
+                {
+                  "text": "Wings",
+                  "color": "white",
+                  "bold": true,
+                  "italic": false
+                }
+              ]
+            },
+            "model": {
+              "type": "minecraft:model",
+              "model": "pvc-plus:item/angel_wings_elytra_broken"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/elytra_broken"
+        }
+      }
     },
     "on_false": {
       "type": "minecraft:select",
@@ -75,8 +139,72 @@
         }
       ],
       "fallback": {
-        "type": "minecraft:model",
-        "model": "minecraft:item/elytra"
+        "type": "minecraft:condition",
+        "property": "minecraft:component",
+        "predicate": "minecraft:enchantments",
+        "value": [
+          {
+            "enchantments": ["minecraft:mending"],
+            "levels": 9
+          },
+          {
+            "enchantments": ["minecraft:unbreaking"],
+            "levels": 9
+          },
+          {
+            "enchantments": ["minecraft:protection"],
+            "levels": 3
+          },
+          {
+            "enchantments": ["minecraft:fire_protection"],
+            "levels": 3
+          },
+          {
+            "enchantments": ["minecraft:projectile_protection"],
+            "levels": 3
+          }
+        ],
+        "on_true": {
+          "type": "minecraft:model",
+          "model": "pvc-plus:item/angel_wings_elytra"
+        },
+        "on_false": {
+          "type": "minecraft:select",
+          "property": "minecraft:component",
+          "component": "minecraft:custom_name",
+          "cases": [
+            {
+              "when": {
+                "text": "",
+                "extra": [
+                  {
+                    "text": "Angel ",
+                    "color": "dark_blue",
+                    "bold": true,
+                    "italic": false,
+                    "underlined": false,
+                    "strikethrough": false,
+                    "obfuscated": false
+                  },
+                  {
+                    "text": "Wings",
+                    "color": "white",
+                    "bold": true,
+                    "italic": false
+                  }
+                ]
+              },
+              "model": {
+                "type": "minecraft:model",
+                "model": "pvc-plus:item/angel_wings_elytra"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/elytra"
+          }
+        }
       }
     }
   }
